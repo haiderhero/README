@@ -1,0 +1,15 @@
+<svg xmlns="http://www.开展w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+    <!-- Background -->
+    <rect width="512" height="512" rx="100" fill="#1b1230"/>
+    <rect width="512" height="512" rx="100" fill="url(#grad)" opacity="0.8"/>
+    <!-- Book icon -->
+    <path d="M140 160 C140 150, 240 130, 256 160 C272 130, 372 150, 372 160 L372 360 C372 350, 272 330, 256 360 C240 330, 140 350, 140 360 Z" fill="none" stroke="#fff" stroke-width="24" stroke-linejoin="round"/>
+    <path d="M256 160 L256 360" fill="none" stroke="#a78bfa" stroke-width="24" stroke-linecap="round"/>
+    <!-- Gradients -->
+    <defs>
+        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#352158;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#1f1530;stop-opacity:0" />
+        </linearGradient>
+    </defs>
+</svg>

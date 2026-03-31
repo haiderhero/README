@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReadMe Pro – Your Quiet Space</title>
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1b1230">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Merriweather:ital,wght@0,300;0,400;1,300&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="book.css">
+  <!-- PDF.js via CDN for reading -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+</head>
+
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-gradient"></div>
+
+  <!-- Top Bar -->
+  <header>
+    <div class="flex">
+      <span class="logo" onclick="showSection('hero')">ReadMe ✨</span>
+    </div>
+    <nav>
+      <div class="theme-selector">
+        <select id="themeSelect" onchange="changeTheme(this.value)">
+          <option value="midnight">Night Sky</option>
+          <option value="forest">Deep Forest</option>
+          <option value="sepia">Warm Sepia</option>
+          <option value="amoled">Pure Black</option>
+        </select>
+      </div>
+      <div class="divider"></div>
+      <button class="nav-btn" onclick="showSection('library')" title="Library">📚</button>
+      <button class="nav-btn" onclick="showSection('music')" title="Music">🎧</button>
+      <button class="nav-btn" onclick="showSection('drinks')" title="Drinks">☕</button>
+      <div class="divider"></div>
+      <button class="tool-btn" onclick="togglePomodoro()" title="Focus Timer">⏱️</button>
+      <button class="tool-btn" onclick="toggleNotes()" title="Notes">📝</button>
+    </nav>
+  </header>
+
+  <!-- Floating Pomodoro Widget -->
+  <div id="pomodoroWidget" class="floating-widget hidden glass-panel">
+    <div class="widget-header">
+      <h4>Focus Time</h4>
+      <button onclick="togglePomodoro()">✕</button>
+    </div>
+    <div class="pomo-display" id="pomoTime">25:00</div>
+    <div class="pomo-controls">
+      <button class="pill-btn primary" onclick="startPomo()">Start</button>
+      <button class="pill-btn" onclick="pausePomo()">Pause</button>
+      <button class="pill-btn" onclick="resetPomo()">Reset</button>
+    </div>
+    <div class="pomo-modes">
+      <button onclick="setPomoMode(25)" class="active" id="pomoFocusBtn">Focus (25m)</button>
+      <button onclick="setPomoMode(5)" id="pomoBreakBtn">Break (5m)</button>
+    </div>
+  </div>
+
+  <!-- Sliding Notes Panel -->
+  <aside id="notesPanel" class="side-panel hidden glass-panel">
+    <div class="panel-header">
+      <h3>My Notes & Quotes</h3>
+      <button onclick="toggleNotes()">✕</button>
+    </div>
+    <textarea id="notesArea" class="note-input" placeholder="Type a general note or quote here..."></textarea>
+    <button class="pill-btn primary" onclick="saveNote()" style="width:100%; margin-bottom: 20px;">Save Note</button>
+    <div id="notesList" style="flex-grow:1; overflow-y:auto;"></div>
+  </aside>
+
+  <!-- Hero Section -->
+  <section id="hero" class="content active">
+    <div class="hero-content glass-panel">
+      <h1>everything in one place</h1>
+      <p>
+        Take a deep breath. Pour your favorite coffee.<br>
+        Mix your ambient sounds and dive into reading.
+      </p>
+      <button class="cta-btn primary" onclick="showSection('library')">Start Reading</button>
+    </div>
+  </section>
+
+  <!-- ================= Library ================= -->
+  <section id="library" class="content">
+    <!-- JS will fill this -->
+    <div id="libraryContent" class="fade-in"></div>
+
+    <!-- Local PDF Upload -->
+    <div class="upload-section glass-panel mt-4">
+      <h3>📄 Open Your Own PDF</h3>
+      <p class="small mb-2">Read any PDF from your device. It stays perfectly safe offline.</p>
+      <input type="file" id="pdfUpload" accept=".pdf" class="hidden" onchange="handleFileUpload(event)">
+      <label for="pdfUpload" class="cta-btn primary" style="display:inline-block; margin-top:10px;">Select PDF
+        File</label>
+    </div>
+
+    <div class="upload-section glass-panel mt-4" style="text-align:left;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>📥 Your Offline Bookshelf</h3>
+        <button class="pill-btn" onclick="clearOfflineBooks()">Clear Saved</button>
+      </div>
+      <p class="small mb-2">Books you've uploaded and saved in your browser.</p>
+      <div id="offlineBooksList" class="library-grid mt-2"></div>
+    </div>
+  </section>
+
+  <!-- ================= Music ================= -->
+  <section id="music" class="content glass-panel fade-in">
+    <h2>Sound Mixer</h2>
+    <p style="text-align:center; opacity:0.8; margin-bottom:20px;">Mix and match for the perfect atmosphere.</p>
+
+    <!-- Mixer Area -->
+    <div class="music-group">
+      <div class="sound-mixer-item">
+        <div class="mixer-header">
+          <div><span class="icon">🌧</span> Rainy Reading</div>
+          <button class="pill-btn" id="btn-sound-rain" onclick="toggleMixerSound('rain')">Play</button>
+        </div>
+        <div class="mixer-controls">
+          <span class="small">🔈</span>
+          <input type="range" min="0" max="1" step="0.01" value="0.5" oninput="setMixerVolume('rain', this.value)">
+          <span class="small">🔊</span>
+        </div>
+      </div>
+
+      <div class="sound-mixer-item">
+        <div class="mixer-header">
+          <div><span class="icon">🎹</span> Soft Piano</div>
+          <button class="pill-btn" id="btn-sound-piano" onclick="toggleMixerSound('piano')">Play</button>
+        </div>
+        <div class="mixer-controls">
+          <span class="small">🔈</span>
+          <input type="range" min="0" max="1" step="0.01" value="0.5" oninput="setMixerVolume('piano', this.value)">
+          <span class="small">🔊</span>
+        </div>
+      </div>
+
+      <div class="sound-mixer-item">
+        <div class="mixer-header">
+          <div><span class="icon">🔥</span> Fireplace</div>
+          <button class="pill-btn" id="btn-sound-fire" onclick="toggleMixerSound('fire')">Play</button>
+        </div>
+        <div class="mixer-controls">
+          <span class="small">🔈</span>
+          <input type="range" min="0" max="1" step="0.01" value="0.5" oninput="setMixerVolume('fire', this.value)">
+          <span class="small">🔊</span>
+        </div>
+      </div>
+
+      <div class="sound-mixer-item">
+        <div class="mixer-header">
+          <div><span class="icon">☕</span> Coffee Shop</div>
+          <button class="pill-btn" id="btn-sound-cafe" onclick="toggleMixerSound('cafe')">Play</button>
+        </div>
+        <div class="mixer-controls">
+          <span class="small">🔈</span>
+          <input type="range" min="0" max="1" step="0.01" value="0.5" oninput="setMixerVolume('cafe', this.value)">
+          <span class="small">🔊</span>
+        </div>
+      </div>
+
+      <div class="flex" style="justify-content:center; margin-top:15px;">
+        <button class="pill-btn primary" onclick="stopAllMixer()">Stop All Sounds</button>
+      </div>
+    </div>
+
+    <!-- Spotify -->
+    <div class="music-group mt-4">
+      <h3>Lofi & Playlists</h3>
+      <div class="spotify-wrapper" style="gap: 15px;">
+        <!-- Spotify Lofi Playlist -->
+        <iframe src="https://open.spotify.com/embed/playlist/0vvXsWCC9xrXsKd4FyS8kM?utm_source=generator&theme=0"
+          width="100%" height="80" frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+
+        <!-- SoundCloud Lofi Radio -->
+        <iframe width="100%" height="120" scrolling="no" frameborder="no" allow="autoplay"
+          src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/843781295&color=%237c3aed&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Drinks ================= -->
+  <section id="drinks" class="content glass-panel fade-in">
+    <h2>Tea & Coffee Bar</h2>
+
+    <div class="recipes-toolbar">
+      <input id="recipeSearch" type="text" placeholder="Search recipes..." oninput="renderRecipes()">
+      <select id="recipeType" onchange="renderRecipes()">
+        <option value="all">All Types</option>
+        <option value="coffee">Coffee</option>
+        <option value="tea">Tea</option>
+      </select>
+    </div>
+
+    <div class="recipes-actions" style="justify-content:space-between; display:flex;">
+      <div class="flex">
+        <button class="pill-btn" onclick="toggleFavOnly()">⭐ Favorites</button>
+        <button class="pill-btn" onclick="openRandomRecipe()">🎲 Random</button>
+      </div>
+      <button class="pill-btn primary" onclick="openCustomRecipeModal()">+ My Recipe</button>
+    </div>
+
+    <div id="recipesGrid" class="recipes-grid"></div>
+
+    <!-- Recipe Details Modal -->
+    <div id="recipeModal" class="modal hidden" onclick="closeRecipeModal(event)">
+      <div class="modal-card glass-panel">
+        <div class="modal-header">
+          <div>
+            <h3 id="modalTitle"></h3>
+            <div class="meta" id="modalMeta"></div>
+          </div>
+          <div>
+            <button class="icon-btn" onclick="toggleFavorite()">⭐</button>
+            <button class="pill-btn primary" id="brewBtn" onclick="startInteractiveBrew()">Start Brewing</button>
+            <button class="icon-btn" onclick="closeRecipeModal()">✕</button>
+          </div>
+        </div>
+        <h4>Ingredients</h4>
+        <ul id="modalIngredients" class="recipe-list"></ul>
+        <h4>Steps</h4>
+        <ol id="modalSteps" class="recipe-list"></ol>
+      </div>
+    </div>
+
+    <!-- Interactive Brewing Modal -->
+    <div id="interactiveBrewModal" class="modal hidden">
+      <div class="modal-card glass-panel" style="text-align:center; max-width:400px; padding: 40px 20px;">
+        <h3 id="brewStepTitle" class="primary-color">Step 1</h3>
+        <div id="brewStepDesc" class="brewing-step-display">Bloom 30s.</div>
+        <div id="brewTimer" class="brewing-timer">00:30</div>
+
+        <div class="mt-4 flex" style="justify-content:center;">
+          <button class="pill-btn" onclick="prevBrewStep()">Back</button>
+          <button class="pill-btn primary" id="brewNextBtn" onclick="nextBrewStep()">Next Step</button>
+          <button class="pill-btn" onclick="closeInteractiveBrew()">End</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Custom Recipe Modal -->
+    <div id="customRecipeModal" class="modal hidden">
+      <div class="modal-card glass-panel">
+        <h3>Create Custom Recipe</h3>
+        <div class="form-group"><input type="text" id="crTitle" placeholder="Recipe Name (e.g. My Latte)"></div>
+        <div class="form-group flex">
+          <select id="crType" style="flex:1">
+            <option value="coffee">Coffee</option>
+            <option value="tea">Tea</option>
+          </select>
+          <select id="crTemp" style="flex:1">
+            <option value="hot">Hot</option>
+            <option value="iced">Iced</option>
+          </select>
+          <input type="text" id="crTime" placeholder="Time (e.g. 5 min)" style="flex:1">
+        </div>
+        <div class="form-group">
+          <textarea id="crIngredients" placeholder="Ingredients (one per line)"></textarea>
+        </div>
+        <div class="form-group">
+          <textarea id="crSteps" placeholder="Steps (one per line)"></textarea>
+        </div>
+        <div class="mt-2 flex">
+          <button class="pill-btn primary" onclick="saveCustomRecipe()">Save Recipe</button>
+          <button class="pill-btn" onclick="closeCustomRecipeModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Reader ================= -->
+  <section id="readerSection" class="content">
+    <div class="reader-header glass-toolbar mb-2">
+      <button class="back-btn" onclick="endReadingSession()">⬅ Back to Library</button>
+      <div class="flex">
+        <button class="pill-btn" onclick="prevPDFPage()" id="pdfPrev">◀</button>
+        <span id="pdfPageNum" style="font-variant-numeric:tabular-nums;">1 / 1</span>
+        <button class="pill-btn" onclick="nextPDFPage()" id="pdfNext">▶</button>
+        <button class="pill-btn primary" onclick="saveCurrentBookOffline()">📥 Save Offline</button>
+      </div>
+    </div>
+
+    <div id="readerContainer" class="glass-panel"
+      style="padding: 10px; height: 80vh; overflow:auto; display:flex; justify-content:center; position:relative;">
+      <!-- Loading spinner -->
+      <div id="pdfLoading" style="position:absolute; top:50%; text-align:center; display:none;">Loading PDF...</div>
+      <canvas id="pdfCanvas" style="max-width: 100%; border-radius: 8px;"></canvas>
+    </div>
+  </section>
+
+  <footer>
+    <p>ReadMe Pro ✨ Your advanced quiet space</p>
+  </footer>
+
+  <script src="book.js"></script>
+</body>
+
+</html>

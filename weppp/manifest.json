@@ -1,0 +1,16 @@
+{
+  "name": "ReadMe - Quiet Space",
+  "short_name": "ReadMe",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1f1530",
+  "theme_color": "#1b1230",
+  "description": "Your quiet space for reading, listening, and focus.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
